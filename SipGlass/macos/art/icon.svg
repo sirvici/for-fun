@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+ <defs>
+  <linearGradient id="porcelain" x2=".12" y2="1">
+   <stop stop-color="#ffffff"/><stop offset=".5" stop-color="#f7fdff"/><stop offset="1" stop-color="#d5edff"/>
+  </linearGradient>
+  <linearGradient id="water" x1=".35" x2=".65" y2="1">
+   <stop stop-color="#66f4ff"/><stop offset=".46" stop-color="#11bcfb"/><stop offset=".88" stop-color="#0475e2"/><stop offset="1" stop-color="#0756ca"/>
+  </linearGradient>
+  <linearGradient id="reflex" x1=".12" y1=".21" x2=".83" y2="1">
+    <stop stop-color="#eaffff" stop-opacity=".65"/><stop offset="1" stop-color="#f8feff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="soft" x="-.25" y="-.25" width="1.5" height="1.5">
+    <feGaussianBlur stdDeviation="17"/>
+  </filter>
+  <path id="box" d="M326 100H698Q924 100 924 326V698Q924 924 698 924H326Q100 924 100 698V326Q100 100 326 100Z"/>
+  <path id="drop" d="M499 221Q512 201 525 221C561 277 740 475 740 587C740 730 624 811 512 811C400 811 284 730 284 587C284 475 463 277 499 221Z"/>
+ </defs>
+ <use xlink:href="#box" transform="translate(0 18)" fill="#061938" opacity=".25" filter="url(#soft)"/>
+ <use xlink:href="#box" fill="url(#porcelain)" stroke="#ffffff" stroke-width="6"/>
+ <use xlink:href="#drop" transform="translate(0 14)" fill="#168dd4" opacity=".24" filter="url(#soft)"/>
+ <use xlink:href="#drop" fill="url(#water)"/>
+ <path d="M325 552Q362 457 485 311Q496 303 495 320Q427 448 396 528Q356 583 325 552Z" fill="url(#reflex)"/>
+ <path d="M378 601Q385 680 465 701" stroke="#ffffff" stroke-width="42" stroke-linecap="round" fill="none" opacity=".93"/>
+</svg>
