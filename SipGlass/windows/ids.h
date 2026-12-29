@@ -1,7 +1,6 @@
 #define ID_APPICON 101
 #define ID_SPRITES 102
-#define ID_PREFS_EN 201
-#define ID_PREFS_FA 202
+#define ID_PREFS 201
 #define ID_INTERVAL 501
 #define ID_SOUND 502
 #define ID_SHIFT 503

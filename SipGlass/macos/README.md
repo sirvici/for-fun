@@ -4,9 +4,9 @@ A small AppKit menu bar app for Intel and Apple Silicon Macs. The deployment tar
 
 ## Using the app
 
-Unzip the package. Move SipGlass.app to Applications and open it. The app stays in the menu bar with a droplet icon. Click it or the glass for controls. Choose **English** to change the initial Persian interface. Drag the glass to move it. Hover over it for quick actions.
+Unzip the package. Move SipGlass.app to Applications and open it. The app stays in the menu bar with a droplet icon. Click it or the glass for controls. Drag the glass to move it. Hover over it for quick actions.
 
-The interval starts at 30 minutes. Choose any value from 1 to 120 minutes in Settings. The "Test reminder in 10 seconds" action replaces the next countdown once. At the reminder, choose **I drank** or **In 5 min**. Acknowledgements count drinks for the current day. The glass level shows remaining time.
+The interval starts at 30 minutes. Choose any value from 1 to 120 minutes in Settings. The "Test reminder in 10 seconds" action replaces the next countdown once. At the reminder, choose **Log water** or **In 5 min**. Each time you select **Log water**, the daily count increases by one. The glass level shows remaining time.
 
 The optional schedule accepts a 24-hour start and end time in local time. A selected weekday is the day a shift begins, including overnight shifts. Outside your shift the glass rests and alerts stop. The app needs to be running for reminders. It does not add a login item.
 
@@ -24,8 +24,8 @@ To make a fresh build on a Mac with Xcode command line tools, run `sh build-mac.
 
 - SipGlass.m handles AppKit window events, the menu bar, settings, sound and user defaults.
 - desktop.h maps local dates, coordinates and display sizes.
-- model.h handles reminders, snooze, pause, work shifts and localized numeric input.
+- model.h handles reminders, snooze, pause, work shifts and numeric input.
 - draw.h and atlas.h provide the shared software renderer. The prepared files in Resources are sufficient to build the application.
-- The optional artwork scripts run with Node.js, Inkscape, ImageMagick 7, Inter and Noto Sans Arabic. Run `node art/draw.mjs` and `node art/pack.mjs` in that order to regenerate.
-- `sh checks/run.sh` runs portable C tests with a C compiler, undefined-behavior sanitizer, Python 3 and ImageMagick 7. The checks include both languages, day rollover, all 120 choices of interval, overnight shifts, button coordinates and every pixel of the decoded image atlas.
+- The optional artwork scripts run with Node.js, Inkscape, ImageMagick 7 and Inter. Run `node art/draw.mjs` and `node art/pack.mjs` in that order to regenerate.
+- `sh checks/run.sh` runs portable C tests with a C compiler, undefined-behavior sanitizer, Python 3 and ImageMagick 7. The checks include English labels, day rollover, all 120 choices of interval, overnight shifts, button coordinates and every pixel of the decoded image atlas.
 - `python3 checks/verify_bundle.py ../SipGlass.app` checks the structure and ad hoc integrity data of the distributed bundle. It does not perform a Developer ID or Gatekeeper assessment.

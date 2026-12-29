@@ -8,7 +8,7 @@
 
 enum { CW=240, CH=376, RW=CW*ZOOM, RH=CH*ZOOM };
 enum Action { A_NONE, A_MENU, A_DRINK, A_WAIT, A_PAUSE, A_PREFS, A_HIDE, A_QUIT,
-              A_SMALL, A_MEDIUM, A_LARGE, A_LANGUAGE, A_TEST, A_SHOW };
+              A_SMALL, A_MEDIUM, A_LARGE, A_TEST, A_SHOW };
 /* Both the atlas and the image context contain premultiplied BGRA pixels. */
 typedef struct { uint8_t b,g,r,a; } Pixel;
 static Pixel *atlas;
@@ -84,7 +84,7 @@ static void tint(int cx,int cy,int width,int height,Pixel color){
     }
 }
 static void compose(const Options *o,const Timer *t,Moment m,bool hover,int hot) {
-    bool en=o->english, alert=t->state==DUE;
+    bool alert=t->state==DUE;
     int n=remaining(t,m);
     int line=344*ZOOM;
     if (t->state==OFF) line=252*ZOOM;
@@ -99,45 +99,44 @@ static void compose(const Options *o,const Timer *t,Moment m,bool hover,int hot)
     paint(S_ICE,44*ZOOM,clamp_int(line-17*ZOOM,101*ZOOM,245*ZOOM),120*ZOOM,0);
     tile(S_FRONT,0,86);
     tile(S_BUBBLE,0,0);
-    int small=en?S_SMALL_EN_0:S_SMALL_FA_0;
-    int y=en?35:36, y2=en?60:59;
+    const int small=S_SMALL_0, titleY=35, captionY=60;
     if (alert) {
-        center(S_URGENT,94,35);
-        center(en?S_REMIND_EN:S_REMIND_FA,151,y);
-        center(en?S_INVITE_EN:S_INVITE_FA,151,y2);
+        center(S_URGENT,94,titleY);
+        center(S_REMIND,151,titleY);
+        center(S_INVITE,151,captionY);
     } else if (t->state==OFF) {
-        center(S_MOON,94,35);
-        center(en?S_REST_EN:S_REST_FA,151,y);
-        show_time(small,121,59,o->start,true); center(small+11,151,59);
-        show_time(small,181,59,o->end,true);
+        center(S_MOON,94,titleY);
+        center(S_REST,151,titleY);
+        show_time(small,121,captionY,o->start,true);
+        center(small+11,151,captionY);
+        show_time(small,181,captionY,o->end,true);
     } else if (t->state==PAUSED) {
-        center(S_HELD,94,35);
-        center(en?S_PAUSED_EN:S_PAUSED_FA,151,y);
-        show_time(small,151,y2,n,true);
+        center(S_HELD,94,titleY);
+        center(S_PAUSED,151,titleY);
+        show_time(small,151,captionY,n,true);
     } else if (t->thanks>m.now) {
-        center(S_SUCCESS,94,35);
-        center(en?S_SAVED_EN:S_SAVED_FA,151,y);
+        center(S_SUCCESS,94,titleY);
+        center(S_SAVED,151,titleY);
         int digits=t->drinks>=100?3:t->drinks>=10?2:1;
-        center(en?S_COUNT_EN:S_COUNT_FA,en?139:181,y2);
-        show_number(small,en?(166+digits*4):151,y2,t->drinks,true,digits);
-        if (!en) center(S_UNIT_FA,126,y2);
+        center(S_COUNT,146-digits*4,captionY);
+        show_number(small,173,captionY,t->drinks,true,digits);
     } else {
-        int num=en?(n<=60?S_RED_EN_0:S_NUM_EN_0):(n<=60?S_RED_FA_0:S_NUM_FA_0);
-        center(n<=60?S_URGENT:S_DROP,n>=6000?89:94,35);
-        show_time(num,151,y,n,false);
-        if(t->snoozed) center(en?S_SNOOZING_EN:S_SNOOZING_FA,151,y2);
+        int num=n<=60?S_RED_0:S_NUM_0;
+        center(n<=60?S_URGENT:S_DROP,n>=6000?89:94,titleY);
+        show_time(num,151,titleY,n,false);
+        if(t->snoozed) center(S_SNOOZING,151,captionY);
         else {
-            center(en?S_TIME_EN:S_TIME_FA,en?128:175,y2);
-            show_time(small,en?175:126,y2,((m.time+n)/60)%1440,true);
+            center(S_TIME,128,captionY);
+            show_time(small,175,captionY,((m.time+n)/60)%1440,true);
         }
     }
     if(has_controls(t,hover)) {
         int panel=alert?S_LATER:t->state==PAUSED?S_RESUMING:t->state==OFF?S_OPTIONS:S_ACTIONS;
         tile(panel,0,294);
-        if(t->state==OFF) center(en?S_HOURS_EN:S_HOURS_FA,105,334);
+        if(t->state==OFF) center(S_HOURS,105,334);
         else {
-            center(en?S_LOG_EN:S_LOG_FA,alert?77:87,334);
-            if(alert) center(en?S_WAIT_EN:S_WAIT_FA,183,334);
+            center(S_LOG,alert?78:88,334);
+            if(alert) center(S_WAIT,183,334);
         }
         Pixel light={35,35,35,35}, wash={25,16,0,26};
         if(hot==A_DRINK) tint(alert?66:76,334,alert?100:120,40,light);

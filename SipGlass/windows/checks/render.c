@@ -29,21 +29,20 @@ int main(int argc, char **argv) {
     Moment m = { 500, 2, 9*3600+48*60+17, 450 };
     Timer t={0};
     advance(&t,&o,m);
-    for(int en=0;en<=1;en++) {
-        o.english=en;
-        for(int i=0;i<=9;i++) {
-            t=(Timer){0}; advance(&t,&o,m);
-            int seconds[]={1800,1092,42,0,0,600,520,120,1100,7200};
-            t.due=m.now+seconds[i];advance(&t,&o,m);
-            if(i==4) drink(&t,&o,m);
-            if(i==5) toggle_pause(&t,&o,m);
-            if(i==6) t.state=OFF;
-            if(i==7) begin_interval(&t,m,300,true);
-            if(i==9) t.span=7200;
-            compose(&o,&t,m,i==8,i==8?A_PREFS:0);
-            char file[48];sprintf(file,"s%d%d.bgra",en,i);save(file,480,752);
-            if(!en && i==1)save("regular.bgra",240,376);
-        }
+    int seconds[]={1800,1092,42,0,0,600,520,120,1100,7200};
+    for(int i=0;i<10;i++) {
+        t=(Timer){0}; advance(&t,&o,m);
+        t.due=m.now+seconds[i];advance(&t,&o,m);
+        if(i==4) drink(&t,&o,m);
+        if(i==5) toggle_pause(&t,&o,m);
+        if(i==6) t.state=OFF;
+        if(i==7) begin_interval(&t,m,300,true);
+        if(i==9) t.span=7200;
+        compose(&o,&t,m,i==8,i==8?A_PREFS:0);
+        char file[48];
+        snprintf(file,sizeof file,"state%d.bgra",i);
+        save(file,480,752);
+        if(i==1)save("regular.bgra",240,376);
     }
     t.state=DUE;
     assert(clicked(&t,false,99,332)==A_DRINK);
@@ -58,5 +57,5 @@ int main(int argc, char **argv) {
         if(!(i%20))output_pixels(frame,128+i,197+i*2);
     }
     free(atlas);
-    puts("Passed: all water levels, alert targets, alpha blending and all labels in both languages.");
+    puts("Passed: all water levels, alert targets, alpha blending and all English widget states.");
 }

@@ -9,7 +9,7 @@ enum { ALL_DAYS = 127, WEEKDAYS = 62, INACTIVE = -2, NO_SHIFT_LIMIT = -1 };
 enum { SIZE_SMALL, SIZE_MEDIUM, SIZE_LARGE };
 typedef struct {
     int interval, start, end, days, size;
-    bool workOnly, sound, english;
+    bool workOnly, sound;
 } Options;
 typedef struct {
     int day, weekday, time; /* local calendar day ordinal, Sunday=0, second of day */
@@ -24,7 +24,7 @@ typedef struct {
 } Timer;
 
 static inline Options defaults(void) {
-    return (Options){30, 7*60, 16*60, WEEKDAYS, SIZE_MEDIUM, false, true, false};
+    return (Options){30, 7*60, 16*60, WEEKDAYS, SIZE_MEDIUM, false, true};
 }
 static inline int shift_id(const Options *o, Moment m) {
     if (!o->workOnly) return NO_SHIFT_LIMIT;
@@ -84,8 +84,6 @@ static inline void toggle_pause(Timer *t, const Options *o, Moment m) {
 }
 static inline int numeral(wchar_t c) {
     if (c >= L'0' && c <= L'9') return c-L'0';
-    if (c >= 0x6F0 && c <= 0x6F9) return c-0x6F0;
-    if (c >= 0x660 && c <= 0x669) return c-0x660;
     return -1;
 }
 static inline int parse_number(const wchar_t **p) {

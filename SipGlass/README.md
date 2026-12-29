@@ -1,36 +1,32 @@
 # SipGlass
 
-A floating water reminder for Windows and macOS. The glass drains as the countdown runs. When the glass is empty, log a drink or snooze for five minutes. Drag it away from your work, or hide it until the next reminder.
+SipGlass is a floating water reminder for Windows and macOS. The glass empties as the timer counts down. When **Water break** appears, choose **Log water** to restart the timer or **In 5 min** to snooze.
 
-![SipGlass countdown and five-minute snooze in Persian](docs/SipGlass.png)
+![An 18-minute countdown and the Water break reminder with Log water and In 5 min buttons](docs/SipGlass.png)
 
-## Download version 1.0
+## Download SipGlass 1.0.1
 
-| Platform | Download | Start |
+| Platform | Download | Getting started |
 | --- | --- | --- |
-| Windows 10 (1607+) and 11, x64 | [SipGlass-Windows.zip](downloads/SipGlass-Windows.zip?raw=true) | Extract the ZIP and open `SipGlass.exe`. |
-| macOS 11+, Intel and Apple Silicon | [SipGlass-macOS.zip](downloads/SipGlass-macOS.zip?raw=true) | Extract the ZIP and move `SipGlass.app` to Applications. |
+| Windows 10 (1607+) and 11, x64 | [SipGlass-Windows.zip](downloads/SipGlass-Windows.zip?raw=true) | Extract the ZIP and open `SipGlass.exe`. [Windows guide](docs/Windows.txt) |
+| macOS 11+, Intel and Apple Silicon | [SipGlass-macOS.zip](downloads/SipGlass-macOS.zip?raw=true) | Extract the ZIP, move `SipGlass.app` to Applications and open it. [Mac guide](docs/macOS.txt) |
 
-The Windows executable is unsigned. The Mac build has a local ad hoc signature and lacks Apple notarization. The native interfaces and sounds still need testing on physical devices. [Download checksums](downloads/SHA256SUMS)
+If you are upgrading, quit the running copy before replacing it. Both apps open in English and keep your saved reminder settings.
 
-## Quick start
+The Windows build is unsigned. The Mac build has an ad hoc signature and no Apple notarization. Both builds were cross-compiled. Native desktop behavior and sound still need testing on Windows and macOS. [SHA-256 checksums](downloads/SHA256SUMS)
 
-1. Click the glass or its three dots. Choose **English** to switch from the default Persian interface.
-2. Choose **Test reminder in 10 seconds** to try the alert. The regular interval stays at 30 minutes.
-3. In **Settings**, choose 1 to 120 minutes and turn sound on or off. To limit reminders to work hours, select the days each shift starts. Overnight schedules are supported.
-4. Hover over the glass for quick controls. Use the drop in the Windows system tray or Mac menu bar to bring back a hidden glass.
+## Set up reminders
 
-The glass indicates time left. The daily counter tracks how often you log a drink. Both apps run offline and keep settings on your computer.
+1. Click the glass or the three dots. Choose **Test reminder in 10 seconds** to see the alert once. The default interval is 30 minutes.
+2. Open **Settings** to set an interval of 1 to 120 minutes and turn sound on or off.
+3. For reminders during your shift, enable **Only remind me during work hours**. Use 24-hour local times and select the days your shift starts. For a Monday night shift ending Tuesday morning, select Monday.
+4. Drag the glass to move it. Hover over it to log a drink early, pause or resume. If you hide it, the next reminder brings it back. Use the drop icon in the Windows system tray or Mac menu bar to show it sooner.
 
-## راهنمای فارسی
+The daily counter tracks each time you select **Log water** and resets at local midnight. SipGlass works offline and saves settings on your computer. Keep it running while you work.
 
-لیوان زمان باقی‌مانده تا یادآوری را نشان می‌دهد. برای تنظیم ساعت کاری، فاصلهٔ یادآوری یا صدا، روی سه‌نقطه بزن. با «آب خوردم» شمارش از اول شروع می‌شود و با «۵ دقیقه بعد» یادآوری به تعویق می‌افتد.
+## Source and tests
 
-[راهنمای ویندوز](docs/Windows-FA.txt) · [راهنمای مک](docs/macOS-FA.txt)
+Each ZIP includes the corresponding source and build instructions.
 
-## Source and checks
-
-Each platform folder matches the source in its downloadable archive. The platform guides include build instructions and tests for scheduling, rendering and package integrity.
-
-- [Windows source and build instructions](windows/README.md)
-- [macOS source and build instructions](macos/README.md)
+- [Windows](windows/README.md)
+- [macOS](macos/README.md)

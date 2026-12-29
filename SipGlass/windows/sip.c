@@ -38,12 +38,11 @@ static HGDIOBJ previous;
 static Pixel *bits;
 static int64_t lastSecond=-1;
 enum { TRAY_MSG=WM_APP+91, REVEAL=WM_APP+92, PULSE=1 };
-#define L10N(en,fa) (opt.english?L##en:L##fa)
 #define LEN(arr) (sizeof(arr)/sizeof((arr)[0]))
 #define TRYHR(expr) do { if (FAILED(expr)) goto cleanup; } while(0)
 
 static void errorBox(HWND h,const wchar_t *msg){
-    MessageBoxW(h,msg,appName,MB_OK|MB_ICONWARNING|MB_TOPMOST|(opt.english?0:MB_RTLREADING|MB_RIGHT));
+    MessageBoxW(h,msg,appName,MB_OK|MB_ICONWARNING|MB_TOPMOST);
 }
 
 static Moment clockNow(void){
@@ -117,7 +116,6 @@ static void loadOptions(void){
         opt.days=getOption(L"Days",opt.days,1,127);
         opt.size=getOption(L"Size",opt.size,0,2);
         opt.sound=getOption(L"Sound",1,0,1);
-        opt.english=getOption(L"English",0,0,1);
         timer.day=getOption(L"Day",0,0,500000);
         timer.drinks=getOption(L"Count",0,0,999);
     }else ini[0]=0;
@@ -135,7 +133,7 @@ static void saveOptions(void) {
     const struct Entry {const wchar_t *key;int value;} entries[]={
         {L"Minutes",opt.interval},{L"WorkOnly",opt.workOnly},
         {L"Start",opt.start},{L"End",opt.end},{L"Days",opt.days},
-        {L"Size",opt.size},{L"Sound",opt.sound},{L"English",opt.english},
+        {L"Size",opt.size},{L"Sound",opt.sound},
         {L"X",pos.x},{L"Y",pos.y},{L"Day",timer.day},{L"Count",timer.drinks}
     };
     for(size_t i=0;i<LEN(entries);i++) {
@@ -205,7 +203,7 @@ static void keepTray(void) {
     tray.cbSize=sizeof(tray); tray.hWnd=widget;
     tray.uID=1; tray.uFlags=NIF_ICON|NIF_MESSAGE|NIF_TIP;
     tray.uCallbackMessage=TRAY_MSG; tray.hIcon=icon;
-    StringCchCopyW(tray.szTip,LEN(tray.szTip),L10N("SipGlass  ·  Water reminder","SipGlass  ·  یادآور آب"));
+    StringCchCopyW(tray.szTip,LEN(tray.szTip),L"SipGlass  ·  Water reminder");
     if(!Shell_NotifyIconW(trayAdded?NIM_MODIFY:NIM_ADD,&tray)){
         trayAdded=false;
         if(hidden)showWidget(clockNow());
@@ -248,7 +246,7 @@ static bool readDialog(HWND dlg) {
     GetDlgItemTextW(dlg,ID_INTERVAL,value,LEN(value));
     next.interval=read_minutes(value);
     if(next.interval<1){
-        invalid(dlg,ID_INTERVAL,L10N("Enter 1 to 120 minutes.","فاصله را بین ۱ تا ۱۲۰ دقیقه وارد کن."));
+        invalid(dlg,ID_INTERVAL,L"Enter 1 to 120 minutes.");
         return false;
     }
     next.sound=IsDlgButtonChecked(dlg,ID_SOUND)==BST_CHECKED;
@@ -257,18 +255,18 @@ static bool readDialog(HWND dlg) {
         GetDlgItemTextW(dlg,ID_START,value,LEN(value)); next.start=read_clock(value);
         GetDlgItemTextW(dlg,ID_END,value,LEN(value)); next.end=read_clock(value);
         if(next.start<0||next.end<0){
-            invalid(dlg,next.start<0?ID_START:ID_END,L10N("Enter a time such as 07:30 or 16:00.","زمان را به شکل ۰۷:۳۰ یا ۱۶:۰۰ وارد کن."));
+            invalid(dlg,next.start<0?ID_START:ID_END,L"Enter a time such as 07:30 or 16:00.");
             return false;
         }
         if(next.start==next.end){
-            invalid(dlg,ID_END,L10N("Choose a different end time.","ساعت شروع و پایان باید متفاوت باشند."));
+            invalid(dlg,ID_END,L"Choose a different end time.");
             return false;
         }
         next.days=0;
         for(int i=0;i<7;i++)
             if(IsDlgButtonChecked(dlg,ID_SUN+i)==BST_CHECKED) next.days|=1<<i;
         if(!next.days){
-            invalid(dlg,ID_MON,L10N("Choose at least one workday.","حداقل یک روز کاری را انتخاب کن."));
+            invalid(dlg,ID_MON,L"Choose at least one workday.");
             return false;
         }
     }
@@ -319,14 +317,13 @@ static void apply(int action) {
     case A_PAUSE:toggle_pause(&timer,&opt,now);break;
     case A_PREFS: {
         busy=true;
-        INT_PTR result=DialogBoxParamW(module,MAKEINTRESOURCEW(opt.english?ID_PREFS_EN:ID_PREFS_FA),widget,settingsProc,0);
+        INT_PTR result=DialogBoxParamW(module,MAKEINTRESOURCEW(ID_PREFS),widget,settingsProc,0);
         busy=false;settings=NULL;
-        if(result==-1) errorBox(widget,L10N("Unable to open settings.","تنظیمات باز نشد."));
+        if(result==-1) errorBox(widget,L"Unable to open settings.");
         if(shuttingDown)return;
         now=clockNow();tick(now,true);
         break;
     }
-    case A_LANGUAGE:opt.english=!opt.english;saveOptions();keepTray();break;
     case A_SMALL:case A_MEDIUM:case A_LARGE: {
         opt.size=action-A_SMALL;
         int prev=dims.cx;
@@ -357,32 +354,30 @@ static void popup(POINT pt) {
     HMENU menu=CreatePopupMenu(),sizes=CreatePopupMenu();
     if(!menu||!sizes){if(menu)DestroyMenu(menu);if(sizes)DestroyMenu(sizes);return;}
     wchar_t status[130];
-    StringCchPrintfW(status,LEN(status),L10N("Today  ·  %d logged","امروز    %d بار آب خوردی"),timer.drinks);
+    StringCchPrintfW(status,LEN(status),L"Drinks logged today: %d",timer.drinks);
     AppendMenuW(menu,MF_STRING|MF_GRAYED,0,status);
     if(timer.state!=OFF) {
-        AppendMenuW(menu,MF_STRING,A_DRINK,L10N("I drank water","آب خوردم"));
-        if(timer.state==DUE)AppendMenuW(menu,MF_STRING,A_WAIT,L10N("Remind me in 5 minutes","۵ دقیقه بعد یادآوری کن"));
-        AppendMenuW(menu,MF_STRING,A_PAUSE,timer.state==PAUSED?L10N("Resume","ادامه"):L10N("Pause","توقف موقت"));
+        AppendMenuW(menu,MF_STRING,A_DRINK,L"Log water");
+        if(timer.state==DUE)AppendMenuW(menu,MF_STRING,A_WAIT,L"Remind me in 5 minutes");
+        AppendMenuW(menu,MF_STRING,A_PAUSE,timer.state==PAUSED?L"Resume":L"Pause");
     }
     AppendMenuW(menu,MF_SEPARATOR,0,NULL);
-    StringCchPrintfW(status,LEN(status),L10N("Settings  ·  %d min","تنظیمات    %d دقیقه"),opt.interval);
+    StringCchPrintfW(status,LEN(status),L"Settings  ·  %d min",opt.interval);
     AppendMenuW(menu,MF_STRING,A_PREFS,status);
-    if(timer.state!=OFF)AppendMenuW(menu,MF_STRING,A_TEST,L10N("Test reminder in 10 seconds","آزمایش یادآوری در ۱۰ ثانیه"));
-    AppendMenuW(sizes,MF_STRING,A_SMALL,L10N("Small","کوچک"));
-    AppendMenuW(sizes,MF_STRING,A_MEDIUM,L10N("Medium","متوسط"));
-    AppendMenuW(sizes,MF_STRING,A_LARGE,L10N("Large","بزرگ"));
+    if(timer.state!=OFF)AppendMenuW(menu,MF_STRING,A_TEST,L"Test reminder in 10 seconds");
+    AppendMenuW(sizes,MF_STRING,A_SMALL,L"Small");
+    AppendMenuW(sizes,MF_STRING,A_MEDIUM,L"Medium");
+    AppendMenuW(sizes,MF_STRING,A_LARGE,L"Large");
     CheckMenuRadioItem(sizes,A_SMALL,A_LARGE,A_SMALL+opt.size,MF_BYCOMMAND);
-    AppendMenuW(menu,MF_POPUP,(UINT_PTR)sizes,L10N("Glass size","اندازهٔ لیوان"));
-    AppendMenuW(menu,MF_STRING,A_LANGUAGE,L10N("فارسی","English"));
+    AppendMenuW(menu,MF_POPUP,(UINT_PTR)sizes,L"Glass size");
     AppendMenuW(menu,MF_SEPARATOR,0,NULL);
-    if(hidden) AppendMenuW(menu,MF_STRING,A_SHOW,L10N("Show glass","نمایش لیوان"));
+    if(hidden) AppendMenuW(menu,MF_STRING,A_SHOW,L"Show glass");
     else if(trayAdded)AppendMenuW(menu,MF_STRING,A_HIDE,
-        timer.state==PAUSED?L10N("Hide in tray","مخفی کردن در نوار وظیفه"):L10N("Hide until next reminder","مخفی کردن تا یادآوری بعدی"));
-    AppendMenuW(menu,MF_STRING,A_QUIT,L10N("Exit SipGlass","خروج"));
+        timer.state==PAUSED?L"Hide in tray":L"Hide until next reminder");
+    AppendMenuW(menu,MF_STRING,A_QUIT,L"Exit SipGlass");
     busy=true;
     SetForegroundWindow(widget);
     UINT flags=TPM_RETURNCMD|TPM_RIGHTBUTTON|TPM_NONOTIFY|TPM_WORKAREA;
-    if(!opt.english)flags|=TPM_LAYOUTRTL|TPM_RIGHTALIGN;
     int choice=(int)TrackPopupMenuEx(menu,flags,pt.x,pt.y,widget,NULL);
     PostMessageW(widget,WM_NULL,0,0);
     DestroyMenu(menu);
@@ -524,7 +519,7 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE prev,LPWSTR cmd,int show){
     result=0;
     goto cleanup;
 fail:
-    errorBox(NULL,L10N("Could not start the water reminder.","یادآور آب اجرا نشد."));
+    errorBox(NULL,L"Could not start the water reminder.");
     if(widget)DestroyWindow(widget);
 cleanup:
     freeSurface();free(atlas);

@@ -12,11 +12,12 @@ done
 magick art/atlas.png -depth 8 "BGRA:$tmp/art.raw"
 (cd "$tmp" && ./render art.raw)
 python3 - "$tmp/art.raw" <<'PY'
-import sys, zlib
+import struct, sys, zlib
 from pathlib import Path
 raw=Path(sys.argv[1]).read_bytes()
 expected=zlib.decompress(Path('Resources/Glass.dat').read_bytes())
-assert len(raw)==len(expected)==2592*3156*4
+w,h=struct.unpack_from('>II',Path('art/atlas.png').read_bytes(),16)
+assert len(raw)==len(expected)==w*h*4
 for i in range(0,len(raw),4):
  a=raw[i+3]
  assert a==expected[i+3]

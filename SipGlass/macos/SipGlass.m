@@ -12,7 +12,6 @@ static BOOL hover,dragging;
 static int hot;
 static int64_t lastTick=-1;
 static Pixel backing[RW*RH];
-#define TR(en,fa) (opt.english ? @en : @fa)
 #define defaultsDB [NSUserDefaults standardUserDefaults]
 
 @interface SipController : NSObject <NSApplicationDelegate, NSMenuDelegate>
@@ -45,7 +44,6 @@ static void loadPreferences(void) {
     opt.days=safe_number([d integerForKey:@"Weekdays"],1,127,WEEKDAYS);
     opt.size=safe_number([d integerForKey:@"Size"],0,2,SIZE_MEDIUM);
     opt.sound=[d boolForKey:@"Sound"];
-    opt.english=[d boolForKey:@"English"];
     timer.day=safe_number([d integerForKey:@"LocalDay"],0,4000000,0);
     timer.drinks=safe_number([d integerForKey:@"Drinks"],0,999,0);
 }
@@ -58,7 +56,6 @@ static void savePreferences(void) {
     [d setInteger:opt.days forKey:@"Weekdays"];
     [d setInteger:opt.size forKey:@"Size"];
     [d setBool:opt.sound forKey:@"Sound"];
-    [d setBool:opt.english forKey:@"English"];
     [d setInteger:timer.day forKey:@"LocalDay"];
     [d setInteger:timer.drinks forKey:@"Drinks"];
     [d setBool:YES forKey:@"HasSettings"];
@@ -225,34 +222,33 @@ static NSMenuItem *addItem(NSMenu *menu,NSString *name,int tag) {
 static void divider(NSMenu *m){[m addItem:[NSMenuItem separatorItem]];}
 static void fillMenu(NSMenu *m) {
     [m removeAllItems];[m setAutoenablesItems:NO];
-    addItem(m,[NSString stringWithFormat:TR("Today  ·  %d logged","امروز    %d بار آب خوردی"),timer.drinks],0);
-    if(![glass isVisible]) addItem(m,TR("Show glass","نمایش لیوان"),A_SHOW);
+    addItem(m,[NSString stringWithFormat:@"Drinks logged today: %d",timer.drinks],0);
+    if(![glass isVisible]) addItem(m,@"Show glass",A_SHOW);
     if(timer.state!=OFF) {
-        addItem(m,TR("I drank water","آب خوردم"),A_DRINK);
-        if(timer.state==DUE)addItem(m,TR("Remind me in 5 minutes","۵ دقیقه بعد یادآوری کن"),A_WAIT);
-        addItem(m,timer.state==PAUSED?TR("Resume","ادامه"):TR("Pause","توقف موقت"),A_PAUSE);
+        addItem(m,@"Log water",A_DRINK);
+        if(timer.state==DUE)addItem(m,@"Remind me in 5 minutes",A_WAIT);
+        addItem(m,timer.state==PAUSED?@"Resume":@"Pause",A_PAUSE);
     }
     divider(m);
-    addItem(m,[NSString stringWithFormat:TR("Settings…   ·   %d min","تنظیمات…    %d دقیقه"),opt.interval],A_PREFS);
-    if(timer.state!=OFF)addItem(m,TR("Test reminder in 10 seconds","آزمایش یادآوری در ۱۰ ثانیه"),A_TEST);
-    NSMenu *sizes=[[NSMenu alloc] initWithTitle:TR("Glass size","اندازهٔ لیوان")];
+    addItem(m,[NSString stringWithFormat:@"Settings…   ·   %d min",opt.interval],A_PREFS);
+    if(timer.state!=OFF)addItem(m,@"Test reminder in 10 seconds",A_TEST);
+    NSMenu *sizes=[[NSMenu alloc] initWithTitle:@"Glass size"];
     [sizes setAutoenablesItems:NO];
     for(int i=0;i<3;i++){
-        NSString *s=i==0?TR("Small","کوچک"):i==1?TR("Medium","متوسط"):TR("Large","بزرگ");
+        NSString *s=i==0?@"Small":i==1?@"Medium":@"Large";
         [addItem(sizes,s,A_SMALL+i) setState:opt.size==i?NSControlStateValueOn:NSControlStateValueOff];
     }
-    NSMenuItem *sizeItem=addItem(m,TR("Glass size","اندازهٔ لیوان"),0);
+    NSMenuItem *sizeItem=addItem(m,@"Glass size",0);
     [sizeItem setSubmenu:sizes];[sizeItem setEnabled:YES];
-    addItem(m,TR("فارسی","English"),A_LANGUAGE);
     divider(m);
-    if([glass isVisible])addItem(m,timer.state==PAUSED?TR("Hide glass","مخفی کردن لیوان"):
-        TR("Hide until next reminder","مخفی کردن تا یادآوری بعدی"),A_HIDE);
-    [addItem(m,TR("Quit SipGlass","خروج از SipGlass"),A_QUIT) setKeyEquivalent:@"q"];
+    if([glass isVisible])addItem(m,timer.state==PAUSED?@"Hide glass":
+        @"Hide until next reminder",A_HIDE);
+    [addItem(m,@"Quit SipGlass",A_QUIT) setKeyEquivalent:@"q"];
 }
 
 static NSTextField *caption(NSView *host,NSString *s,NSRect frame,BOOL strong,BOOL subtle) {
     NSTextField *f=[NSTextField labelWithString:s];
-    [f setFrame:frame];[f setAlignment:opt.english?NSTextAlignmentLeft:NSTextAlignmentRight];
+    [f setFrame:frame];[f setAlignment:NSTextAlignmentLeft];
     [f setFont:strong?[NSFont boldSystemFontOfSize:15]:[NSFont systemFontOfSize:subtle?12:13]];
     if(subtle)[f setTextColor:[NSColor secondaryLabelColor]];
     [host addSubview:f];return f;
@@ -267,7 +263,6 @@ static NSTextField *edit(NSView *host,NSString *value,NSString *name,NSRect fram
 static NSButton *check(NSView *host,NSString *text,BOOL checked,NSRect frame,SEL action) {
     NSButton *b=[NSButton checkboxWithTitle:text target:controller action:action];
     [b setFrame:frame];
-    if(!opt.english)[b setUserInterfaceLayoutDirection:NSUserInterfaceLayoutDirectionRightToLeft];
     [b setState:checked?NSControlStateValueOn:NSControlStateValueOff];
     [host addSubview:b];return b;
 }
@@ -301,8 +296,8 @@ static void warnAt(NSTextField *field,NSString *msg) {
     loadPreferences();
     if(!loadAtlas()){
         NSAlert *alert=[[NSAlert alloc] init];
-        [alert setMessageText:TR("SipGlass could not load its artwork.","تصاویر برنامه بارگذاری نشدند.")];
-        [alert setInformativeText:TR("Extract the entire SipGlass app from the original archive.","برنامه را به‌طور کامل از فایل فشرده بیرون بیاور.")];
+        [alert setMessageText:@"SipGlass could not load its artwork."];
+        [alert setInformativeText:@"Extract the entire SipGlass app from the original archive."];
         [alert runModal];[[NSApplication sharedApplication] terminate:nil];return;
     }
     Moment m=current_moment();advance(&timer,&opt,m);
@@ -379,10 +374,6 @@ static void warnAt(NSTextField *field,NSString *msg) {
             opt.size=action-A_SMALL;
             [glass setFrame:windowFrame(NO) display:YES];
             rememberPosition();savePreferences();break;
-        case A_LANGUAGE:
-            opt.english=!opt.english;savePreferences();
-            if([preferences isVisible]){[preferences close];[self openPreferences];}
-            break;
         case A_TEST:
             if(timer.state!=OFF)begin_interval(&timer,m,10,false);
             break;
@@ -406,21 +397,21 @@ static void warnAt(NSTextField *field,NSString *msg) {
     Options next=opt;
     next.interval=minutesIn(intervalField,NO);
     if(next.interval<0){
-        warnAt(intervalField,TR("Enter an interval from 1 to 120 minutes.","فاصله را از ۱ تا ۱۲۰ دقیقه انتخاب کن."));return;
+        warnAt(intervalField,@"Enter an interval from 1 to 120 minutes.");return;
     }
     next.sound=[soundToggle state]==NSControlStateValueOn;
     next.workOnly=[hoursToggle state]==NSControlStateValueOn;
     if(next.workOnly) {
         next.start=minutesIn(startField,YES);next.end=minutesIn(endField,YES);
         if(next.start<0||next.end<0){
-            warnAt(next.start<0?startField:endField,TR("Use 24-hour times, such as 07:00 or 16:30.","ساعت را به شکل ۰۷:۰۰ یا ۱۶:۳۰ وارد کن."));return;
+            warnAt(next.start<0?startField:endField,@"Use 24-hour times, such as 07:00 or 16:30.");return;
         }
         if(next.start==next.end){
-            warnAt(endField,TR("Start and end times must be different.","ساعت شروع و پایان باید متفاوت باشند."));return;
+            warnAt(endField,@"Start and end times must be different.");return;
         }
         next.days=0;
         for(int i=0;i<7;i++)if([days[i] state]==NSControlStateValueOn)next.days|=1<<i;
-        if(!next.days){warnAt(nil,TR("Select at least one workday.","حداقل یک روز کاری را انتخاب کن."));return;}
+        if(!next.days){warnAt(nil,@"Select at least one workday.");return;}
     }
     BOOL restart=next.interval!=opt.interval || next.start!=opt.start || next.end!=opt.end ||
         next.days!=opt.days || next.workOnly!=opt.workOnly;
@@ -434,44 +425,43 @@ static void warnAt(NSTextField *field,NSString *msg) {
     NSApplication *application=[NSApplication sharedApplication];
     [application activateIgnoringOtherApps:YES];
     if([preferences isVisible]){[preferences makeKeyAndOrderFront:nil];return;}
-    BOOL en=opt.english;
     preferences=[[NSWindow alloc] initWithContentRect:NSMakeRect(0,0,452,400)
         styleMask:NSWindowStyleMaskTitled|NSWindowStyleMaskClosable backing:NSBackingStoreBuffered defer:NO];
-    [preferences setTitle:TR("SipGlass Settings","تنظیمات SipGlass")];
+    [preferences setTitle:@"SipGlass Settings"];
     [preferences setReleasedWhenClosed:NO];
     [preferences setLevel:NSFloatingWindowLevel];
     NSView *v=[preferences contentView];
-    caption(v,TR("Reminders","یادآوری"),NSMakeRect(24,356,404,23),YES,NO);
-    caption(v,TR("Remind me every","یادآوری هر"),NSMakeRect(en?24:298,318,130,24),NO,NO);
+    caption(v,@"Reminders",NSMakeRect(24,356,404,23),YES,NO);
+    caption(v,@"Remind me every",NSMakeRect(24,318,130,24),NO,NO);
     intervalField=edit(v,[NSString stringWithFormat:@"%d",opt.interval],
-        TR("Minutes between reminders","فاصلهٔ یادآوری به دقیقه"),NSMakeRect(en?162:222,319,68,25));
-    caption(v,TR("minutes  (1–120)","دقیقه  (از ۱ تا ۱۲۰)"),NSMakeRect(en?243:24,318,185,24),NO,NO);
-    soundToggle=check(v,TR("Play a sound with reminders","هنگام یادآوری صدا پخش کن"),
+        @"Minutes between reminders",NSMakeRect(162,319,68,25));
+    caption(v,@"minutes  (1–120)",NSMakeRect(243,318,185,24),NO,NO);
+    soundToggle=check(v,@"Play a sound with reminders",
         opt.sound,NSMakeRect(23,280,406,25),NULL);
     NSBox *line=[[NSBox alloc] initWithFrame:NSMakeRect(24,261,404,2)];
     [line setBoxType:NSBoxSeparator];[v addSubview:line];
-    caption(v,TR("Work hours","ساعت کاری"),NSMakeRect(24,223,404,24),YES,NO);
-    hoursToggle=check(v,TR("Only remind me during work hours","فقط در ساعت کاری یادآوری کن"),
+    caption(v,@"Work hours",NSMakeRect(24,223,404,24),YES,NO);
+    hoursToggle=check(v,@"Only remind me during work hours",
         opt.workOnly,NSMakeRect(23,192,406,25),@selector(changeSchedule:));
-    caption(v,TR("From","از ساعت"),NSMakeRect(en?24:352,150,76,25),NO,NO);
-    startField=edit(v,clockText(opt.start),TR("Shift starts","شروع شیفت"),NSMakeRect(en?104:252,153,96,25));
-    caption(v,TR("Until","تا ساعت"),NSMakeRect(en?249:127,150,76,25),NO,NO);
-    endField=edit(v,clockText(opt.end),TR("Shift ends","پایان شیفت"),NSMakeRect(en?332:24,153,96,25));
-    NSString *weekday[7]={TR("Sun","یکشنبه"),TR("Mon","دوشنبه"),TR("Tue","سه‌شنبه"),TR("Wed","چهارشنبه"),
-                          TR("Thu","پنجشنبه"),TR("Fri","جمعه"),TR("Sat","شنبه")};
+    caption(v,@"From",NSMakeRect(24,150,76,25),NO,NO);
+    startField=edit(v,clockText(opt.start),@"Shift starts",NSMakeRect(104,153,96,25));
+    caption(v,@"Until",NSMakeRect(249,150,76,25),NO,NO);
+    endField=edit(v,clockText(opt.end),@"Shift ends",NSMakeRect(332,153,96,25));
+    NSString *weekday[7]={@"Sun",@"Mon",@"Tue",@"Wed",
+                          @"Thu",@"Fri",@"Sat"};
     for(int i=0;i<7;i++) {
-        int day=(i+(en?1:6))%7;
-        int col=en?i%4:3-i%4;
+        int day=(i+1)%7;
+        int col=i%4;
         days[day]=check(v,weekday[day],(opt.days&(1<<day))!=0,NSMakeRect(23+col*104,116-(i/4)*28,94,22),NULL);
     }
-    caption(v,TR("Use 24-hour times and select the days your shift starts.","ساعت‌ها را ۲۴ ساعته وارد کن و روز شروع شیفت را انتخاب کن."),
+    caption(v,@"Use 24-hour times and select the days your shift starts.",
         NSMakeRect(24,62,404,21),NO,YES);
     warning=caption(v,@"",NSMakeRect(24,40,404,21),NO,YES);
     [warning setTextColor:[NSColor systemRedColor]];
-    NSButton *cancel=[NSButton buttonWithTitle:TR("Cancel","انصراف") target:self action:@selector(cancelPreferences:)];
-    [cancel setFrame:NSMakeRect(en?235:116,10,96,32)];[cancel setKeyEquivalent:@"\033"];[v addSubview:cancel];
-    NSButton *save=[NSButton buttonWithTitle:TR("Save","ذخیره") target:self action:@selector(saveChanges:)];
-    [save setFrame:NSMakeRect(en?335:16,10,96,32)];[save setKeyEquivalent:@"\r"];[v addSubview:save];
+    NSButton *cancel=[NSButton buttonWithTitle:@"Cancel" target:self action:@selector(cancelPreferences:)];
+    [cancel setFrame:NSMakeRect(235,10,96,32)];[cancel setKeyEquivalent:@"\033"];[v addSubview:cancel];
+    NSButton *save=[NSButton buttonWithTitle:@"Save" target:self action:@selector(saveChanges:)];
+    [save setFrame:NSMakeRect(335,10,96,32)];[save setKeyEquivalent:@"\r"];[v addSubview:save];
     toggleScheduleFields();
     [preferences center];[preferences makeKeyAndOrderFront:nil];
     [preferences makeFirstResponder:intervalField];[intervalField selectText:nil];

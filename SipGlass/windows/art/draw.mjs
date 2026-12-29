@@ -123,35 +123,29 @@ const play='<path d="M157 326Q157 324 159 325L170 332Q173 334 170 336L159 343Q15
 for(const [name,content] of [['ACTIONS',bigBtn(121)+pause+cog],['RESUMING',bigBtn(121)+play+cog],['LATER',bigBtn(101)+clock],['OPTIONS',cog]]) {
  add(name,240,80,`<g transform="translate(0 -294)">${panel}${content}</g>`)
 }
-function label(x,y,txt,fa,size,clr,weight=700) {
- return `<text x="${x}" y="${y}" style="font-family:'${fa?'Noto Sans Arabic':'Inter'}';font-weight:${weight};font-size:${size}px;direction:${fa?'rtl':'ltr'};text-anchor:middle;fill:${clr}">${txt}</text>`
+function label(x,y,text,size,color,weight=700) {
+ return '<text x="'+x+'" y="'+y+'" style="font-family:Inter;font-weight:'+weight+
+        ';font-size:'+size+'px;text-anchor:middle;fill:'+color+'">'+text+'</text>'
 }
 const words=[
- // id, en, fa, en size, fa size, colour, weight
- ['TIME','Next at','تا ساعت',12,12,muted,400],
- ['SNOOZING','Snoozed','یادآوری با تأخیر',12,12,muted,400],
- ['REMIND','Sip time','وقت آبه',18,19,coral],
- ['INVITE','Have a little water','چند جرعه آب بخور',12,13,muted,400],
- ['PAUSED','Paused','مکث',19,20,ink],
- ['SAVED','Logged','ثبت شد',19,18,ink],
- ['COUNT','Today','امروز',12,13,muted,400],
- ['UNIT','times','بار',12,13,muted,400],
- ['REST','Off duty','استراحت',17,17,ink],
- ['LOG','I drank','آب خوردم',14,14,'#ffffff'],
- ['WAIT','In 5 min','۵ دقیقه بعد',13,12.5,ink],
- ['HOURS','Work hours','ساعت کاری',15,15,ink]
+ ['TIME','Next at',12,muted,400],
+ ['SNOOZING','Snoozed',12,muted,400],
+ ['REMIND','Water break',15,coral],
+ ['INVITE','Time for a few sips',12,muted,400],
+ ['PAUSED','Paused',19,ink],
+ ['SAVED','Logged',19,ink],
+ ['COUNT','Today',12,muted,400],
+ ['REST','Off duty',17,ink],
+ ['LOG','Log water',12.5,'#ffffff'],
+ ['WAIT','In 5 min',13,ink],
+ ['HOURS','Work hours',15,ink]
 ]
-for(const fa of [false,true]) {
- for(const [name,en,pe,n,p,c,w] of words) {
-  const size=fa?p:n
-  add(name+(fa?'_FA':'_EN'),152,34,label(76,17+size*(fa?.31:.36),fa?pe:en,fa,size,c,w))
- }
- for(const [name,sz,c] of [['NUM',26,ink],['RED',26,coral],['SMALL',12.5,muted]]) {
-  for(let i=0;i<12;i++) {
-   const digit = i===10?':':i===11?'–':String.fromCodePoint((fa?0x6f0:48)+i)
-   const size=fa&&sz>20?sz+1:sz
-   add(name+(fa?'_FA_':'_EN_')+i,24,38,label(12,19+size*(fa?.32:.36),digit,fa,size,c))
-  }
+for(const [name,text,size,color,weight] of words) {
+ add(name,152,34,label(76,17+size*.36,text,size,color,weight))
+}
+for(const [name,size,color] of [['NUM',26,ink],['RED',26,coral],['SMALL',12.5,muted]]) {
+ for(const [i,glyph] of Array.from('0123456789:–').entries()) {
+  add(name+'_'+i,24,38,label(12,19+size*.36,glyph,size,color))
  }
 }
 add('ICON',80,80,`<rect x="2" y="2" width="76" height="76" rx="20" fill="#ffffff"/><g transform="translate(40 39) scale(2.65)">${drop('drop')}</g>`)

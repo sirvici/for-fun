@@ -1,4 +1,4 @@
-"""Check the shipped executable and every dialog template. Requires pefile."""
+"""Check the shipped executable and its English settings dialog. Requires pefile."""
 from pathlib import Path
 from struct import unpack_from
 import sys
@@ -39,6 +39,7 @@ def parse_dlg(data):
     version,signature,_,_,style,count,_,_,width,height=read("HHIIIHhhhh")
     assert version==1 and signature==65535 and count==20
     item();item();title=item()
+    assert title=="SipGlass Settings"
     if style&64:
         read("HHBB");item()
     items={}
@@ -53,6 +54,9 @@ def parse_dlg(data):
         items[n]=text
     assert all(i in items for i in [1,2,501,502,503,504,505,506,507,508,*range(510,517)])
     return items
-assert parse_dlg(res[5,201])[1]=='Save'
-assert parse_dlg(res[5,202])[1]=='ذخیره'
-print('Passed: x64 Windows GUI, imports, embedded atlas, asInvoker manifest, icon sizes and all 40 English and Persian dialog controls.')
+assert {key for key in res if key[0]==5}=={(5,201)}
+items=parse_dlg(res[5,201])
+assert items[1]=='Save' and items[2]=='Cancel'
+assert items[503]=='Only remind me during work hours'
+assert [items[i] for i in range(510,517)]==['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
+print('Passed: x64 Windows GUI, imports, atlas, manifest, icons and one English settings dialog with 20 controls.')

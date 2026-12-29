@@ -8,6 +8,7 @@ root=bundle/"Contents"
 info=(root/'Info.plist').read_bytes()
 metadata=plistlib.loads(info)
 assert metadata['CFBundleExecutable']=='SipGlass'
+assert metadata['CFBundleLocalizations']==['en'] and metadata['CFBundleDevelopmentRegion']=='en'
 assert metadata['LSMinimumSystemVersion']=='11.0' and metadata['LSUIElement']
 codes=(root/'_CodeSignature/CodeResources').read_bytes()
 resources=plistlib.loads(codes)['files2']

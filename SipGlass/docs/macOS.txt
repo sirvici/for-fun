@@ -1,0 +1,36 @@
+SipGlass 1.0.1 for Mac
+macOS 11 or later on Intel or Apple Silicon
+
+Extract the ZIP. If an older copy is running, choose Quit SipGlass from the
+drop icon in the menu bar. Move SipGlass.app to Applications and open it.
+The app has an ad hoc signature and no Apple notarization. macOS may show
+a warning. Apple's guide to opening apps safely is available at
+https://support.apple.com/en-ca/102445
+
+Try a reminder
+
+1. Click the glass or the three dots. Select Test reminder in 10 seconds.
+2. When Water break appears, choose Log water to record a drink and restart
+   the timer. Choose In 5 min to get another reminder in five minutes.
+3. Drag the glass to move it. Hover over it to log water early or pause.
+
+The water level shows the time left. The daily count resets at midnight.
+The test replaces the current countdown once and keeps the regular interval.
+
+Set your schedule
+
+Open Settings to change the 30-minute interval to any value from 1 to 120
+minutes. You can turn sound on or off. Select Only remind me during work
+hours to limit alerts to your shift. Enter local times in 24-hour format.
+For an overnight shift, select the day it starts. Click Save.
+
+While you work
+
+Keep SipGlass running. Hide until next reminder keeps the timer going.
+Click the drop icon in the menu bar and choose Show glass to bring it back.
+Choose Quit SipGlass to stop reminders.
+
+Your settings, position and daily count are stored in macOS user defaults
+under app.sipglass.desktop.
+SipGlass works offline. The Source folder contains the code, tests and
+build instructions. You can run the app without opening that folder.

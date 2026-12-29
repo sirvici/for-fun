@@ -39,5 +39,5 @@ int main(void) {
     assert(advance(&t,&o,now));
     drink(&t,&o,now);
     assert(t.drinks==1&&t.span==1800);
-    puts("Passed: localized dates, AppKit coordinate conversion, all three widget sizes, test alarm, snooze and log.");
+    puts("Passed: local dates, AppKit coordinate conversion, all three widget sizes, test alarm, snooze and log.");
 }
