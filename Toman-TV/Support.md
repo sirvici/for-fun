@@ -18,8 +18,10 @@ If all the prices are missing, check your Roku’s internet connection and press
 
 ## Contact Ali Teimouri
 
-For a general bug, [open a public issue](https://github.com/sirvici/for-fun/issues/new?title=Toman%20TV%20-%20) with your Roku model, software version, the market you were viewing and the time of the issue. Describe what you expected to see and what happened.
+Email [Lbcdroot@gmail.com](mailto:Lbcdroot@gmail.com) for help with the app, privacy questions or requests to delete a support message.
 
-For a private question or a request about your information, use the support email listed for Toman TV in the Roku Streaming Store. Keep personal information out of public issues. Never share your passwords, PINs or verification codes.
+For a technical problem, include your Roku model and software version, which market you were viewing and when the issue occurred. Describe what you expected to see and what happened.
+
+You can also [report a bug publicly on GitHub](https://github.com/sirvici/for-fun/issues/new?title=Toman%20TV%20-%20). Keep personal information out of public reports. Never share passwords, PINs or verification codes.
 
 [Toman TV](README.md) · [Privacy policy](Privacy.md) · [Terms of use](Terms.md)
