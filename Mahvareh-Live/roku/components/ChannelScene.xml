@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="ChannelScene" extends="Scene">
+  <interface>
+    <field id="compactArtwork" type="boolean" value="false"/>
+    <field id="exitRequested" type="boolean" value="false"/>
+    <field id="initialPrefs" type="string"/>
+    <field id="savePrefs" type="string" alwaysNotify="true"/>
+    <field id="saveFailed" type="boolean" alwaysNotify="true"/>
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/GuideData.brs"/>
+  <script type="text/brightscript" uri="pkg:/components/ChannelScene.brs"/>
+  <script type="text/brightscript" uri="pkg:/components/Playback.brs"/>
+  <script type="text/brightscript" uri="pkg:/components/Home.brs"/>
+  <children>
+    <Group id="guide">
+    <Poster id="sky" translation="[0,0]" width="1920" height="300" visible="true" uri="pkg:/images/sky.png"/>
+    <Poster id="brand" translation="[99,86]" width="326" height="71" visible="true" uri="pkg:/images/brand.png"/>
+    <Poster id="liveDot" translation="[490,105]" width="15" height="15" visible="true" uri="pkg:/images/live.png"/>
+    <Label id="eyebrow" translation="[518,91]" width="695" height="43" color="0x62efcfFF" horizAlign="left" vertAlign="center" text="LIVE TV"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="23"/></Label>
+    <Label id="heading" translation="[484,132]" width="760" height="91" color="0xf7f9ffFF" horizAlign="left" vertAlign="center" text="Persian TV"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="61"/></Label>
+    <Label id="headingSmall" translation="[484,132]" width="950" height="91" color="0xf7f9ffFF" horizAlign="left" vertAlign="center" text=""><Font role="font" uri="pkg:/fonts/Bold.ttf" size="45"/></Label>
+    <Label id="localTime" translation="[1554,64]" width="262" height="52" color="0xf7f9ffFF" horizAlign="right" vertAlign="center" text=""><Font role="font" uri="pkg:/fonts/Bold.ttf" size="34"/></Label>
+    <Rectangle id="navSep" translation="[110,718]" width="312" height="2" color="0x28344bFF"/>
+    <Poster id="navBg0" translation="[95,253]" width="353" height="61" visible="false" uri="pkg:/images/nav_on.png"/>
+    <Poster id="navPic0" translation="[117,266]" width="35" height="35" visible="true" uri="pkg:/images/nav0_off.png"/>
+    <Label id="navText0" translation="[174,253]" width="272" height="61" color="0xadbbd1FF" horizAlign="left" vertAlign="center" text="Persian TV"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="28"/></Label>
+    <Poster id="navBg1" translation="[95,319]" width="353" height="61" visible="false" uri="pkg:/images/nav_on.png"/>
+    <Poster id="navPic1" translation="[117,332]" width="35" height="35" visible="true" uri="pkg:/images/nav1_off.png"/>
+    <Label id="navText1" translation="[174,319]" width="272" height="61" color="0xadbbd1FF" horizAlign="left" vertAlign="center" text="Live Genres"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="28"/></Label>
+    <Poster id="navBg2" translation="[95,385]" width="353" height="61" visible="false" uri="pkg:/images/nav_on.png"/>
+    <Poster id="navPic2" translation="[117,398]" width="35" height="35" visible="true" uri="pkg:/images/nav2_off.png"/>
+    <Label id="navText2" translation="[174,385]" width="272" height="61" color="0xadbbd1FF" horizAlign="left" vertAlign="center" text="World TV"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="28"/></Label>
+    <Poster id="navBg3" translation="[95,451]" width="353" height="61" visible="false" uri="pkg:/images/nav_on.png"/>
+    <Poster id="navPic3" translation="[117,464]" width="35" height="35" visible="true" uri="pkg:/images/nav3_off.png"/>
+    <Label id="navText3" translation="[174,451]" width="272" height="61" color="0xadbbd1FF" horizAlign="left" vertAlign="center" text="Radio"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="28"/></Label>
+    <Poster id="navBg4" translation="[95,517]" width="353" height="61" visible="false" uri="pkg:/images/nav_on.png"/>
+    <Poster id="navPic4" translation="[117,530]" width="35" height="35" visible="true" uri="pkg:/images/nav4_off.png"/>
+    <Label id="navText4" translation="[174,517]" width="272" height="61" color="0xadbbd1FF" horizAlign="left" vertAlign="center" text="Movies"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="28"/></Label>
+    <Poster id="navBg5" translation="[95,583]" width="353" height="61" visible="false" uri="pkg:/images/nav_on.png"/>
+    <Poster id="navPic5" translation="[117,596]" width="35" height="35" visible="true" uri="pkg:/images/nav5_off.png"/>
+    <Label id="navText5" translation="[174,583]" width="272" height="61" color="0xadbbd1FF" horizAlign="left" vertAlign="center" text="Episodes"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="28"/></Label>
+    <Poster id="navBg6" translation="[95,649]" width="353" height="61" visible="false" uri="pkg:/images/nav_on.png"/>
+    <Poster id="navPic6" translation="[117,662]" width="35" height="35" visible="true" uri="pkg:/images/nav6_off.png"/>
+    <Label id="navText6" translation="[174,649]" width="272" height="61" color="0xadbbd1FF" horizAlign="left" vertAlign="center" text="Recordings"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="28"/></Label>
+    <Poster id="navBg7" translation="[95,734]" width="353" height="61" visible="false" uri="pkg:/images/nav_on.png"/>
+    <Poster id="navPic7" translation="[117,747]" width="35" height="35" visible="true" uri="pkg:/images/nav7_off.png"/>
+    <Label id="navText7" translation="[174,734]" width="272" height="61" color="0xadbbd1FF" horizAlign="left" vertAlign="center" text="Favorites"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="28"/></Label>
+    <Poster id="navBg8" translation="[95,800]" width="353" height="61" visible="false" uri="pkg:/images/nav_on.png"/>
+    <Poster id="navPic8" translation="[117,813]" width="35" height="35" visible="true" uri="pkg:/images/nav8_off.png"/>
+    <Label id="navText8" translation="[174,800]" width="272" height="61" color="0xadbbd1FF" horizAlign="left" vertAlign="center" text="Recent"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="28"/></Label>
+    <Poster id="navBg9" translation="[95,866]" width="353" height="61" visible="false" uri="pkg:/images/nav_on.png"/>
+    <Poster id="navPic9" translation="[117,879]" width="35" height="35" visible="true" uri="pkg:/images/nav9_off.png"/>
+    <Label id="navText9" translation="[174,866]" width="272" height="61" color="0xadbbd1FF" horizAlign="left" vertAlign="center" text="Search"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="28"/></Label>
+    <StationTile id="tile0" translation="[484,254]" />
+    <StationTile id="tile1" translation="[936,254]" />
+    <StationTile id="tile2" translation="[1388,254]" />
+    <StationTile id="tile3" translation="[484,427]" />
+    <StationTile id="tile4" translation="[936,427]" />
+    <StationTile id="tile5" translation="[1388,427]" />
+    <StationTile id="tile6" translation="[484,600]" />
+    <StationTile id="tile7" translation="[936,600]" />
+    <StationTile id="tile8" translation="[1388,600]" />
+    <StationTile id="tile9" translation="[484,773]" />
+    <StationTile id="tile10" translation="[936,773]" />
+    <StationTile id="tile11" translation="[1388,773]" />
+    <Label id="emptyTitle" translation="[493,427]" width="1300" height="74" color="0xf7f9ffFF" horizAlign="center" vertAlign="center" text=""><Font role="font" uri="pkg:/fonts/Bold.ttf" size="46"/></Label>
+    <Label id="emptyHelp" translation="[493,510]" width="1300" height="70" color="0xadbbd1FF" horizAlign="center" vertAlign="center" text=""><Font role="font" uri="pkg:/fonts/Regular.ttf" size="29"/></Label>
+    <Rectangle id="rule" translation="[99,961]" width="1723" height="2" color="0x243045FF"/>
+    <Label id="pageInfo" translation="[103,976]" width="345" height="52" color="0xadbbd1FF" horizAlign="left" vertAlign="center" text=""><Font role="font" uri="pkg:/fonts/Bold.ttf" size="25"/></Label>
+    <Poster id="actionKey" translation="[485,984]" width="62" height="38" visible="true" uri="pkg:/images/key.png"/>
+    <Label id="actionWord" translation="[485,984]" width="62" height="38" color="0xf7f9ffFF" horizAlign="center" vertAlign="center" text="OK"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="22"/></Label>
+    <Label id="action" translation="[561,977]" width="235" height="52" color="0xf7f9ffFF" horizAlign="left" vertAlign="center" text="Watch live"><Font role="font" uri="pkg:/fonts/Regular.ttf" size="25"/></Label>
+    <Poster id="starKey" translation="[792,984]" width="62" height="38" visible="true" uri="pkg:/images/key.png"/>
+    <Label id="starWord" translation="[792,987]" width="62" height="38" color="0xf7f9ffFF" horizAlign="center" vertAlign="center" text="*"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="32"/></Label>
+    <Label id="starHint" translation="[867,977]" width="258" height="52" color="0xf7f9ffFF" horizAlign="left" vertAlign="center" text="Favorite"><Font role="font" uri="pkg:/fonts/Regular.ttf" size="25"/></Label>
+    <Poster id="moreKey" translation="[1122,984]" width="106" height="38" visible="true" uri="pkg:/images/keyWide.png"/>
+    <Label id="moreWord" translation="[1122,984]" width="106" height="38" color="0xf7f9ffFF" horizAlign="center" vertAlign="center" text="REW  FF"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="21"/></Label>
+    <Label id="moreHint" translation="[1243,977]" width="260" height="52" color="0xf7f9ffFF" horizAlign="left" vertAlign="center" text="Change page"><Font role="font" uri="pkg:/fonts/Regular.ttf" size="25"/></Label>
+    <Label id="status" translation="[1450,972]" width="372" height="60" color="0xadbbd1FF" horizAlign="right" vertAlign="center" text=""><Font role="font" uri="pkg:/fonts/Regular.ttf" size="22"/></Label>
+    </Group>
+    <Group id="playback" visible="false">
+    <Rectangle id="black" translation="[0,0]" width="1920" height="1080" color="0x050817FF"/>
+    <Group id="playerHolder"/>
+    <Group id="audioArt" visible="false">
+    <Poster id="audioSky" translation="[0,0]" width="1920" height="300" visible="true" uri="pkg:/images/sky.png"/>
+    <Poster id="audioBrand" translation="[99,86]" width="326" height="71" visible="true" uri="pkg:/images/brand.png"/>
+    <Poster id="dial" translation="[825,310]" width="270" height="270" visible="true" uri="pkg:/images/dial.png"/>
+    <Label id="dialTitle" translation="[186,600]" width="1548" height="96" color="0xf7f9ffFF" horizAlign="center" vertAlign="center" text=""><Font role="font" uri="pkg:/fonts/Bold.ttf" size="60"/></Label>
+    <Label id="dialKind" translation="[236,704]" width="1448" height="64" color="0x62efcfFF" horizAlign="center" vertAlign="center" text="Live radio"><Font role="font" uri="pkg:/fonts/Regular.ttf" size="30"/></Label>
+    </Group>
+    <Group id="playerNote">
+    <Poster id="shade" translation="[0,830]" width="1920" height="250" visible="true" uri="pkg:/images/overlay.png"/>
+    <Poster id="playingDot" translation="[108,881]" width="16" height="16" visible="true" uri="pkg:/images/live.png"/>
+    <Label id="playerMode" translation="[139,868]" width="1480" height="42" color="0x62efcfFF" horizAlign="left" vertAlign="center" text="LIVE TV"><Font role="font" uri="pkg:/fonts/Bold.ttf" size="25"/></Label>
+    <Label id="station" translation="[104,905]" width="1300" height="75" color="0xf7f9ffFF" horizAlign="left" vertAlign="center" text=""><Font role="font" uri="pkg:/fonts/Bold.ttf" size="47"/></Label>
+    <Label id="playerKeys" translation="[108,973]" width="1720" height="55" color="0xadbbd1FF" horizAlign="left" vertAlign="center" text=""><Font role="font" uri="pkg:/fonts/Regular.ttf" size="26"/></Label>
+    </Group>
+    </Group>
+    <Timer id="clockTimer" duration="20" repeat="true"/>
+    <Timer id="launchTimer" duration="0.35" repeat="false"/>
+    <Timer id="watchdog" duration="16" repeat="false"/>
+    <Timer id="hideTimer" duration="4" repeat="false"/>
+    <Timer id="worldWait" duration="26" repeat="false"/>
+    <Timer id="toastTimer" duration="3" repeat="false"/>
+  </children>
+</component>

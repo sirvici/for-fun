@@ -1,0 +1,44 @@
+Mahvareh Live 2.0, independent Roku player for personal use
+English channel guide for the public TV listings at https://mahvareh-online.github.io/
+This is not the official app of Mahvareh Online, Roku, or any broadcaster.
+
+Data sources
+https://mahvareh-online.github.io/app/data.js
+https://mahvareh-online.github.io/app/darknama.m3u
+https://mahvareh-online.github.io/app/darknama-alt.m3u
+https://github.com/DarkNamaTv/FaTv
+https://github.com/Samhouston010/persiana-tv-epg
+https://github.com/iptv-org/iptv
+
+The app uses public HTTP and HTTPS playlist addresses. No video or audio files
+are packaged. Networks control their streams and their availability.
+The guide includes English labels and channel abbreviations. All names and
+trademarks belong to their respective owners.
+
+The player connects to playlist directories and broadcasters directly.
+Favorites and recent channels are stored locally in the Roku registry.
+Pairing information is stored on Roku. Optional computer playback uses
+local HTTP. Use on trusted home networks only. There is no analytics endpoint.
+The Inter font is distributed with its license in fonts/OFL.txt.
+
+Directory snapshots and extra sources
+https://github.com/mahvareh-online/mahvareh-online
+https://mahvareh-online.github.io/app/radio.m3u
+https://iptv-org.github.io/iptv/index.m3u
+
+Selected on-demand silent titles from Internet Archive
+https://archive.org/details/1923-the-mystery-of-dr-fu-manchu-serial
+https://archive.org/details/JudexEpisode02LExpiation1916
+https://archive.org/details/JudexEpisode03LaMeuteFantastique1916
+https://archive.org/details/Judex_The-Mysterious-Shadow
+https://archive.org/details/OneWeek
+https://archive.org/details/PublicDomainSerialOfficer444_01
+https://archive.org/details/The_Eclipse
+https://archive.org/details/The_Wandering_Jew
+https://archive.org/details/beau-revel-paramount-1921
+https://archive.org/details/hazards_of_helen_wild_engine
+https://archive.org/details/monsieur-beaucaire-paramount-1924
+https://archive.org/details/the-four-horsemen-of-the-apocalypse-1921-1080p-bluray-opus-1-0-x-264-retro-peeps
+https://archive.org/details/the-heart-of-humanity-universal-1918
+https://archive.org/details/the-new-york-hat-1912-silent-film-comedy
+The recorder uses the Go standard library. Its license is included.

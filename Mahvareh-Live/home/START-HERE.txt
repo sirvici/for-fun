@@ -1,0 +1,93 @@
+MAHVAREH HOME   /   Version 2
+Personal library and recorder for Mahvareh Live on Roku
+
+1. Install the separate Roku ZIP through your Roku's development installer.
+   Leave that ZIP compressed. This folder is for the computer.
+
+2. Extract this computer download. Run the file that matches your computer.
+
+   Windows on Intel or AMD       Mahvareh-Windows.exe
+   Mac with Intel processor      Mahvareh-Mac-Intel
+   Mac with Apple silicon        Mahvareh-Mac-Apple-Silicon
+   64-bit Intel or AMD Linux     Mahvareh-Linux
+
+   The Mac files are command-line programs. You can launch the matching
+   file from Terminal by dragging it into the window and pressing Return.
+   The binaries have no publisher signature or Apple notarization. If
+   your system blocks one, the Go source and build steps are included.
+   Use your own trusted home network. Keep the computer awake. Allow
+   access only on your private network. Do not forward any ports.
+
+3. On Roku, open Recordings and select Pair computer. Enter the whole
+   code displayed by the computer, including the address. A space or
+   colon separates the address from the six-digit PIN. If several codes
+   appear, choose the address on the same home network as the Roku.
+   Keep the code private. Leave this window open while using Home.
+
+4. To record, start an eligible live TV or radio stream on Roku, then
+   press Fast Forward. Press it again to stop, or open Recordings and
+   select Stop recording. Recordings continue when you change channels.
+   Wait for the computer to report that it has saved the file. Choose
+   Refresh under Recordings to see completed recordings. A single
+   recording stops after one hour or roughly 4 GiB, whichever comes first.
+   Stop before closing the window. Press Enter in the window to quit.
+
+5. For personal on-demand viewing, copy your own files to the Movies
+   and Episodes folders inside Mahvareh Media in your home directory.
+   Subfolders are allowed. Reopen Movies or Episodes in the Roku app.
+   Your files appear ahead of the Internet Archive selections. Use MP4
+   with H.264 video and AAC sound for best compatibility. MKV, MOV and
+   M4V playback depends on the codecs and Roku model. Files stream
+   directly without transcoding. No files are uploaded to a cloud.
+
+REMOTE
+   OK             Play or show player info
+   Left in guide  Open the menu from the first column
+   Star           Toggle a favorite in the guide
+   Up / Down      Change channel in the player
+   Left / Right   Change live source, or seek 30 seconds on demand
+   Rewind / FF    Jump a page in the guide or seek on demand
+   FF on live TV  Start or stop recording on the paired computer
+   Back           Return to the guide
+   Replay         Open search while browsing
+   Play/Pause     Pause or resume when supported by the stream
+
+SCOPE
+   The live catalog is a snapshot of public links. Some addresses are
+   historical, duplicated, offline, blocked by region, or use formats
+   that Roku cannot play. A listing does not mean a channel is playable.
+   World TV contains countries, global genres and an extra index.
+   Open a country before using Search to search inside that country.
+   Live Genres includes Movies & Series. Movies and Episodes are separate
+   on-demand shelves. Mahvareh does not supply a full episode archive.
+   The supplied starter titles are silent films and serial selections
+   cataloged by Internet Archive. These are not full seasons.
+   Channels marked 18+ require confirmation for the current session.
+   This confirmation is not a parental PIN.
+
+   Only record content you have permission to save. The recorder accepts
+   eligible original links from this build, including unencrypted HLS
+   with a single multiplexed audio/video rendition and direct MP3/AAC
+   radio. It skips encryption, DRM, separate audio playlists, byte-range
+   HLS, DASH, stream addresses added after this build and addresses on
+   private networks. Certain streams may fail even if playback works.
+   Network drops can cause partial recordings. Check disk space first.
+   Keep each recorded HLS directory intact to preserve replay.
+
+PRIVACY
+   Pairing and media use local HTTP on TCP port 9734. Use a trusted
+   private network only. Media services receive ordinary stream requests.
+   The computer stores its pairing secret in Mahvareh Media/.pairing-key.
+   Do not share that file. To revoke existing access, close the program,
+   delete only .pairing-key, restart and pair again. Disconnect on Roku
+   forgets the pairing on that Roku. Previously saved media is unaffected.
+   If your computer's IP address changes, select Change computer and pair
+   with its new code. The recorder has no cloud account or relay.
+
+SOURCE
+   The Source folder includes the Go program and synthetic test fixtures.
+   With Go 1.23 or newer, change to Source/companion and run
+       go build -buildvcs=false -o Mahvareh-Home .
+   On Windows, use Mahvareh-Home.exe as the output name.
+   For the local integration test, install FFprobe and run
+       go test -buildvcs=false -v .

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="StationTile" extends="Group">
+
+  <children>
+    <Poster id="surface" translation="[0,0]" width="434" height="154" visible="true" uri="pkg:/images/card.png"/>
+    <Poster id="art" translation="[23,31]" width="92" height="92" visible="true" uri="pkg:/images/mark0.png"/>
+    <Label id="mark" translation="[24,31]" width="90" height="92" color="0xf7f9ffFF" horizAlign="center" vertAlign="center" text=""><Font role="font" uri="pkg:/fonts/Bold.ttf" size="31"/></Label>
+    <Label id="title" translation="[134,31]" width="280" height="53" color="0xf7f9ffFF" horizAlign="left" vertAlign="center" text=""><Font role="font" uri="pkg:/fonts/Bold.ttf" size="29"/></Label>
+    <Label id="titleSmall" translation="[134,31]" width="280" height="53" color="0xf7f9ffFF" horizAlign="left" vertAlign="center" text=""><Font role="font" uri="pkg:/fonts/Bold.ttf" size="25"/></Label>
+    <Label id="kind" translation="[135,83]" width="240" height="40" color="0xadbbd1FF" horizAlign="left" vertAlign="center" text=""><Font role="font" uri="pkg:/fonts/Regular.ttf" size="23"/></Label>
+    <Poster id="fav" translation="[383,89]" width="26" height="26" visible="false" uri="pkg:/images/star.png"/>
+  </children>
+</component>

@@ -1,0 +1,16 @@
+*.pkg
+*.key
+*.pem
+*.pfx
+*.log
+.env
+.env.*
+.pairing-key
+.DS_Store
+node_modules/
+dist/
+private-output/
+__pycache__/
+/checks/
+/home/companion/Mahvareh-Home*
+/home/companion/mahvareh.home*

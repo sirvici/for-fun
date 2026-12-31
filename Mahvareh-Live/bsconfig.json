@@ -1,0 +1,5 @@
+{
+  "rootDir": "roku",
+  "files": ["manifest","NOTICE.txt","catalog.json","sources.json","feeds/**/*","source/**/*","components/**/*","images/**/*","fonts/**/*"],
+  "createPackage":false, "copyToStaging":false, "diagnosticLevel":"hint"
+}

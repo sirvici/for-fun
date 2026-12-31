@@ -1,0 +1,5 @@
+2899a74ebea708011febd33f7e70a64de10a08ebfbf74683567da6b8483b5a4f  Mahvareh-Home-Linux.zip
+090b3b0b647c28a86a88dd44c94a57a08f17ceeaff13f604c3474789a727f8a4  Mahvareh-Home-Mac-Apple-Silicon.zip
+ca297f178f5fd4d128f667dceef279b50ce0bca728546c3a676537840575e825  Mahvareh-Home-Mac-Intel.zip
+126bdd3e6837e7f1ebfb0f798b73926604ad62c11d60da5fc071287c2b6ddaf6  Mahvareh-Home-Windows.zip
+284d19208189ee5a64171b903082c2108c7287f90ed0c686f696690ce246ca13  Mahvareh-Live-Roku.zip
